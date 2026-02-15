@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Acceso a Agua Potable - Aldair de Jesús Zapata</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+    </style>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Work+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0D4C92;
+            --secondary: #59C1BD;
+            --accent: #A0E4CB;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --water-blue: #4A90E2;
+            --font-main: "Albert Sans", sans-serif;
+
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            font-optical-sizing: auto;
+            font-style: normal;
+            color: var(--dark);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #e8f5f7 0%, #ffffff 100%);
+        }
+
+        .albert-light {
+            font-weight: 300;
+        }
+
+        .albert-regular {
+            font-weight: 400;
+        }
+
+        .albert-medium {
+            font-weight: 500;
+        }
+
+        .albert-semibold {
+            font-weight: 600;
+        }
+
+        .albert-bold {
+            font-weight: 700;
+        }
+
+        .albert-xbold {
+            font-weight: 800;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 70%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(160, 228, 203, 0.2) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-50px) rotate(5deg);
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--accent);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero .author {
+            font-size: 1.1rem;
+            color: white;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        /* Water Drop Effect */
+        .water-drop {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: drop 4s infinite;
+        }
+
+        @keyframes drop {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        .water-drop:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .water-drop:nth-child(2) {
+            left: 30%;
+            animation-delay: 1s;
+        }
+
+        .water-drop:nth-child(3) {
+            left: 50%;
+            animation-delay: 2s;
+        }
+
+        .water-drop:nth-child(4) {
+            left: 70%;
+            animation-delay: 0.5s;
+        }
+
+        .water-drop:nth-child(5) {
+            left: 90%;
+            animation-delay: 1.5s;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--primary);
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            animation: fadeInUp 1s ease-out both;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--secondary), var(--accent));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--accent);
+        }
+
+        /* Technology Section */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tech-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: scale(1.05);
+        }
+
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Advantages/Disadvantages */
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pros,
+        .cons {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .pros {
+            border-left: 5px solid #28a745;
+        }
+
+        .cons {
+            border-left: 5px solid #dc3545;
+        }
+
+        .pros h4,
+        .cons h4 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .pros h4 {
+            color: #28a745;
+        }
+
+        .cons h4 {
+            color: #dc3545;
+        }
+
+        .pros ul,
+        .cons ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pros li,
+        .cons li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .pros li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .cons li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #dc3545;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+            }
+
+            .timeline-content {
+                width: 100%;
+                margin-left: 50px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .flexible {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .row {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .column {
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="water-drop"></div>
+        <div class="water-drop"></div>
+        <div class="water-drop"></div>
+        <div class="water-drop"></div>
+        <div class="water-drop"></div>
+
+        <div class="hero-content">
+            <h1>Plan Integral de Acceso<br>a Agua Potable Sustentable</h1>
+            <p class="author">Aldair De Jesús Zapata | Grupo M23C1G56-020</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#problema">Problema</a></li>
+            <li><a href="#objetivos">Objetivos</a></li>
+            <li><a href="#fases">Fases del Proyecto</a></li>
+            <li><a href="#tecnologias">Tecnologías</a></li>
+        </ul>
+    </nav>
+
+    <!-- Problem Section -->
+    <section id="problema" class="reveal">
+        <h2>El Problema</h2>
+        <p style="font-size: 1.2rem; line-height: 1.8; color: #555;">
+            Ciudad Victoria, Tamaulipas enfrenta una crisis de acceso a agua potable que afecta a aproximadamente
+            <strong>60,000 habitantes</strong>. Esta situación genera desigualdad en el acceso, riesgos de salud
+            pública y deterioro ambiental. El propósito principal de este proyecto es garantizar acceso equitativo
+            a agua potable de calidad mediante la modernización de infraestructura, sistemas alternativos de
+            captación, educación comunitaria y fortalecimiento de políticas públicas.
+        </p>
+
+        <div class="stats reveal">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">60K</span>
+                    <span class="stat-label">Personas Afectadas</span>
+                </div>
+                <div class="stat-item" style="animation-delay: 0.2s;">
+                    <span class="stat-number">72%</span>
+                    <span class="stat-label">Cobertura Actual</span>
+                </div>
+                <div class="stat-item" style="animation-delay: 0.4s;">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Meta de Cobertura</span>
+                </div>
+                <div class="stat-item" style="animation-delay: 0.6s;">
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Meses de Ejecución</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objectives Section -->
+    <section id="objetivos" class="reveal">
+        <h2>Objetivos del Proyecto</h2>
+
+        <h3 style="color: var(--secondary); font-size: 1.5rem; margin: 2rem 0 1.5rem;">Objetivo General</h3>
+        <div class="card" style="margin-bottom: 3rem;">
+            <p style="font-size: 1.1rem;">
+                Garantizar acceso equitativo a agua potable de calidad en Victoria durante 24 meses, mediante
+                modernización de infraestructura, sistemas alternativos de captación, educación comunitaria y
+                fortalecimiento de políticas públicas, con participación comunitaria activa y respaldo institucional
+                de autoridades locales.
+            </p>
+        </div>
+
+        <h3 style="color: var(--secondary); font-size: 1.5rem; margin: 2rem 0 1.5rem;">Objetivos Específicos</h3>
+        <div class="card-grid">
+            <div class="card">
+                <h3>🏘️ Poblacional</h3>
+                <p>Garantizar que la población seleccionada cuente con acceso más regular y seguro a agua potable en su
+                    vivienda.</p>
+            </div>
+            <div class="card">
+                <h3>🤝 Social</h3>
+                <p>Fortalecer la participación comunitaria y la comunicación entre ciudadanía e instituciones
+                    responsables del agua.</p>
+            </div>
+            <div class="card">
+                <h3>💰 Económico</h3>
+                <p>Disminuir el impacto económico que la escasez de agua genera en las familias y pequeños comercios.
+                </p>
+            </div>
+            <div class="card">
+                <h3>📚 Educativo</h3>
+                <p>Promover una cultura de uso responsable y cuidado del agua en escuelas y hogares de la comunidad.</p>
+            </div>
+            <div class="card">
+                <h3>🌱 Natural</h3>
+                <p>Contribuir a la conservación de los recursos hídricos mediante acciones de reducción de fugas y uso
+                    racional del agua.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phases Section -->
+    <section id="fases" class="reveal">
+        <h2>Fases del Proyecto</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Fase 1: Diagnóstico y Planificación</h3>
+                    <p><strong>Duración:</strong> 8 semanas</p>
+                    <p>Evaluación técnica de infraestructura, estudio de necesidades comunitarias, análisis legal y
+                        elaboración del plan maestro.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Fase 2: Modernización de Infraestructura
+                    </h3>
+                    <p><strong>Duración:</strong> 12 semanas</p>
+                    <p>Reparación de fugas, reemplazo de 15 km de tuberías, instalación de sistemas de monitoreo IoT y
+                        construcción de tanques de almacenamiento.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Fase 3: Sistemas Alternativos de Captación
+                    </h3>
+                    <p><strong>Duración:</strong> 12 semanas</p>
+                    <p>Instalación de sistemas de captación pluvial en 500 viviendas, perforación de 5 pozos
+                        comunitarios e implementación de plantas potabilizadoras móviles.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Fase 4: Educación y Participación</h3>
+                    <p><strong>Duración:</strong> 28 semanas</p>
+                    <p>120 talleres de uso responsable del agua, campañas de sensibilización medioambiental y formación
+                        de comités de vigilancia.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Fase 5: Fortalecimiento Institucional</h3>
+                    <p><strong>Duración:</strong> 8 semanas</p>
+                    <p>Creación de ordenanzas municipales, capacitación a funcionarios públicos y establecimiento de
+                        sistema de monitoreo y evaluación.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Fase 6: Seguimiento y Sostenibilidad</h3>
+                    <p><strong>Duración:</strong> 16 semanas</p>
+                    <p>Monitoreo continuo de calidad del agua, evaluación de impacto social y ambiental, y ajustes para
+                        mejora continua.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section id="tecnologias" class="reveal">
+        <h2>Tecnologías Implementadas</h2>
+
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon">📊</div>
+                <h3>Google Forms</h3>
+                <p>Recolección de datos comunitarios mediante encuestas digitales</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">📱</div>
+                <h3>WhatsApp Business</h3>
+                <p>Comunicación efectiva con colaboradores y comunidad</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🗂️</div>
+                <h3>Google Drive</h3>
+                <p>Almacenamiento y compartición de documentos del proyecto</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">📈</div>
+                <h3>Excel / Google Sheets</h3>
+                <p>Análisis de datos y seguimiento de indicadores</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🔧</div>
+                <h3>Sensores IoT</h3>
+                <p>Monitoreo en tiempo real de flujo y presión del agua</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🌐</div>
+                <h3>Redes Sociales</h3>
+                <p>Difusión y sensibilización sobre el uso responsable del agua</p>
+            </div>
+        </div>
+
+        <div class="pros-cons reveal">
+            <div class="pros">
+                <h4>✓ Ventajas de las Tecnologías</h4>
+                <ul>
+                    <li>Permiten recolección masiva de datos de forma rápida y eficiente</li>
+                    <li>Facilitan la comunicación instantánea con miles de personas simultáneamente</li>
+                    <li>Los sensores IoT detectan problemas en tiempo real, reduciendo tiempos de respuesta</li>
+                    <li>Las plataformas digitales son accesibles desde cualquier dispositivo móvil</li>
+                    <li>Reducen costos operativos al minimizar el uso de papel y desplazamientos</li>
+                </ul>
+            </div>
+            <div class="cons">
+                <h4>✗ Desventajas de las Tecnologías</h4>
+                <ul>
+                    <li>Requieren capacitación previa de usuarios y colaboradores</li>
+                    <li>Dependen de conectividad a internet, que puede ser irregular en zonas marginadas</li>
+                    <li>Los sensores IoT tienen un costo inicial elevado de inversión</li>
+                    <li>Existe brecha digital en población adulta mayor</li>
+                    <li>Necesitan mantenimiento técnico especializado y actualizaciones constantes</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Plan Integral de Acceso a Agua Potable Sustentable</p>
+        <p>Aldair De Jesús Zapata | Grupo M23C1G56-020</p>
+    </footer>
+
+    <script>
+        // Scroll reveal animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal(); // Check on page load
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
